@@ -1,3 +1,19 @@
 .gradle/
-build/
+**/build/
 raylab-report.txt
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# Compiled Java files
+*.class
+*.log
+
+# Windows
+Thumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
