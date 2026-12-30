@@ -1,0 +1,40 @@
+plugins {
+    id 'application'
+}
+
+group = 'com.x1perf'
+version = '0.7.1'
+
+repositories {
+    mavenCentral()
+}
+
+def lwjglVersion = '3.4.3'
+def javaArch = System.getProperty('os.arch').toLowerCase(Locale.ROOT)
+def lwjglNatives = (javaArch == 'aarch64' || javaArch == 'arm64')
+        ? 'natives-windows-arm64'
+        : 'natives-windows'
+
+dependencies {
+    implementation "org.lwjgl:lwjgl:${lwjglVersion}"
+    implementation "org.lwjgl:lwjgl-vulkan:${lwjglVersion}"
+    implementation "org.lwjgl:lwjgl-shaderc:${lwjglVersion}"
+    runtimeOnly "org.lwjgl:lwjgl:${lwjglVersion}:${lwjglNatives}"
+    runtimeOnly "org.lwjgl:lwjgl-shaderc:${lwjglVersion}:${lwjglNatives}"
+}
+
+java {
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(25)
+    }
+}
+
+application {
+    mainClass = 'com.x1perf.raylab.RayLabRayQueryProbe'
+    applicationDefaultJvmArgs = ['--enable-native-access=ALL-UNNAMED']
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'UTF-8'
+    options.release = 25
+}

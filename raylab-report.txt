@@ -1,0 +1,115 @@
+X1Perf RayLab 0.7.1 - Adreno large-scene ray-query benchmark
+Generated: 2026-12-30T07:13:35.905527400Z
+Java: 25.0.5.1
+OS: Windows 11 / aarch64
+Geometry: 64x64 quad grid, 8192 indexed triangles, one TLAS instance
+Ray workload: 1048576 rays (16384 invocations x 64 rays)
+Ray pattern: deterministic pseudo-random positions; 50% inside grid, 50% outside
+
+Vulkan loader API: 1.4.370
+Physical devices found: 3
+  [0] Qualcomm(R) Adreno(TM) X1-45 GPU | Vulkan 1.4.351
+Selected physical device: Qualcomm(R) Adreno(TM) X1-45 GPU
+Native driver: Qualcomm Technologies Inc. Adreno Vulkan Driver
+Driver info: Driver Build: 90468d5845, Ibe66cf8c98, 1795597539
+Date: 11/25/2026
+Compiler Version: E031.52.16.00
+Driver Branch: 
+
+Feature support:
+  rayQuery = true
+  accelerationStructure = true
+  bufferDeviceAddress = true
+
+Vulkanite Modified 26.2 compatibility checks:
+  Target: Windows Win32 external handles
+  Device Vulkan API: 1.4.351
+  Feature checks:
+    rayTracingPipeline = not queryable (extension missing)
+    descriptorIndexing.runtimeDescriptorArray = true
+    descriptorIndexing.partiallyBound = true
+    descriptorIndexing.variableDescriptorCount = true
+    descriptorIndexing.sampledImageArrayNonUniform = true
+  Extension / core promotion checks:
+    VK_KHR_ray_tracing_pipeline = MISSING
+    VK_KHR_acceleration_structure = ADVERTISED
+    VK_KHR_deferred_host_operations = ADVERTISED
+    VK_KHR_external_memory = ADVERTISED
+    VK_KHR_external_memory_win32 = ADVERTISED
+    VK_KHR_external_semaphore = ADVERTISED
+    VK_KHR_external_semaphore_win32 = ADVERTISED
+    VK_KHR_external_fence = ADVERTISED
+    VK_KHR_external_fence_win32 = ADVERTISED
+    VK_EXT_descriptor_indexing = ADVERTISED
+    VK_KHR_spirv_1_4 = ADVERTISED
+    VK_KHR_shader_draw_parameters = ADVERTISED
+    VK_KHR_get_memory_requirements2 = ADVERTISED
+    VK_KHR_get_physical_device_properties2 = CORE in Vulkan 1.1.0
+  Win32 external-handle property queries:
+    storage-buffer opaque Win32 handle: importable=true, exportable=true, compatibleHandle=true (flags=0x6)
+    opaque Win32 semaphore: importable=true, exportable=true, compatibleHandle=true (flags=0x3)
+    opaque Win32 fence: importable=true, exportable=true, compatibleHandle=true (flags=0x3)
+  Vulkanite listed prerequisites: 13/14 satisfied by extension or core promotion
+  Vulkan-side Win32 interop properties: PASS
+  Direct Vulkanite prerequisite status: BLOCKED - see missing capabilities above
+  Ray-query compute fallback: AVAILABLE
+  Note: this does not test importing a Vulkan handle into an OpenGL memory object; a live GL-context interop test is a separate step.
+
+Minecraft 26.2 native-Vulkan backend prerequisites:
+  Documented baseline Vulkan 1.2: true
+  Dynamic rendering: true (core in Vulkan 1.3+)
+  Push descriptor feature: true (VkPhysicalDeviceVulkan14Features.pushDescriptor)
+  maxPushDescriptors: 32
+  Push descriptors: SUPPORTED
+  Physical-device prerequisite result: PASS
+  Integration route: B - use Minecraft's existing Vulkan renderer/device where accessible
+  IMPORTANT: this standalone process creates its own VkInstance/VkDevice.
+  It does NOT prove that a Fabric mod can access Minecraft's live VkDevice, queues, render targets, or command buffers.
+Acceleration-structure scratch alignment: 64 bytes
+GPU timestamp period: 52.083332 ns/tick
+Selected queue family: 0 (timestampValidBits=48)
+Logical device: CREATED
+Enabled: rayQuery, accelerationStructure, bufferDeviceAddress
+Device queue: acquired
+Mesh upload: PASS (4225 vertices, 8192 triangles, 149004 input bytes)
+BLAS allocation: 682816 bytes
+BLAS scratch requirement: 1311744 bytes
+TLAS allocation: 2176 bytes
+TLAS scratch requirement: 1184 bytes
+Ray-query shader compilation: PASS (3916 SPIR-V bytes)
+Compute pipeline: CREATED
+  descriptor set: TLAS + storage output buffer
+  shader: GLSL rayQueryEXT compiled to SPIR-V by LWJGL shaderc
+  local size: 64
+
+BLAS build: PASS
+  device address: 0x2116000
+  timestamp start (masked): 1931217463672
+  timestamp end (masked): 1931217485088
+  GPU timestamp delta ticks: 21416
+  GPU build interval: 1.115417 ms
+TLAS build: PASS
+  device address: 0x201e000
+  timestamp start (masked): 1931217485094
+  timestamp end (masked): 1931217486680
+  GPU timestamp delta ticks: 1586
+  GPU build interval: 0.082604 ms
+Ray-query compute dispatch: SUBMITTED
+  invocations: 16384
+  workgroups: 256
+  rays per invocation: 64
+  total ray queries: 1048576
+  GPU timestamp start (masked): 1931217486686
+  GPU timestamp end (masked): 1931217498298
+  GPU timestamp delta ticks: 11612
+  GPU dispatch interval: 0.604792 ms
+  effective ray-query rate: 1733.781 million rays/s
+Ray-query result validation: PASS
+  expected hits per invocation: 32
+  observed total hits: 524288
+  expected total hits: 524288
+  invocations with unexpected hit counts: 0
+
+RESULT: PASS - multi-triangle BLAS/TLAS built, rayQueryEXT compute shader dispatched, and hit/miss output validated on the native Qualcomm Vulkan device.
+LIMIT: this is a synthetic planar grid and repeated-ray workload, not Minecraft chunk geometry or a measure of shader-pack performance.
+INTEROP LIMIT: Vulkan external-handle properties are capability queries only; no OpenGL import/export or Minecraft rendering context was created.
